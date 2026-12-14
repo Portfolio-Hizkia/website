@@ -822,7 +822,14 @@ main,
   cursor: pointer;
 }
 
-.proj-preview-link:hover {
+.proj-preview-zoom {
+  cursor: zoom-in;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.proj-preview-link:hover,
+.proj-preview-zoom:hover {
   border-color: var(--accent-ice);
   background:
     linear-gradient(135deg, rgba(6, 24, 56, 0.88), rgba(14, 52, 114, 0.68));
@@ -832,7 +839,8 @@ main,
   color: var(--accent-ice);
 }
 
-.proj-preview-link:focus-visible {
+.proj-preview-link:focus-visible,
+.proj-preview-zoom:focus-visible {
   outline: 2px solid var(--accent-ice);
   outline-offset: 2px;
 }
@@ -858,8 +866,51 @@ main,
   object-position: center bottom;
 }
 
-.proj-preview-link:hover .proj-preview-img {
+.proj-preview-link:hover .proj-preview-img,
+.proj-preview-zoom:hover .proj-preview-img {
   transform: scale(1.03);
+}
+
+.proj-zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(3, 15, 35, 0.78);
+  border: 1px solid rgba(232, 240, 253, 0.36);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.proj-preview-zoom:hover .proj-zoom-hint,
+.proj-preview-zoom:focus-visible .proj-zoom-hint {
+  opacity: 1;
+  transform: scale(1);
+  border-color: var(--accent-ice);
+  background: rgba(6, 31, 71, 0.9);
+}
+
+@media (hover: none) {
+  .proj-zoom-hint {
+    opacity: 0.88;
+    transform: scale(1);
+  }
 }
 
 .yt-facade {
@@ -1170,6 +1221,32 @@ main,
   height: 5.5px;
   border-radius: 50%;
   background: var(--title-muted);
+}
+
+/* Project Tech Stack Chips (Rounded Pill-Rectangle Tags) */
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.proj-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9px;
+  background: rgba(3, 15, 35, 0.58);
+  border: 1px solid rgba(168, 199, 250, 0.28);
+  color: rgba(232, 240, 253, 0.88);
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -1495,10 +1572,23 @@ main,
 
 .contact-actions {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.contact-row {
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
-  margin-top: 10px;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-row-social .btn {
+  min-width: 158px;
 }
 
 .footer {
@@ -1507,6 +1597,116 @@ main,
   font-family: var(--font-sans);
   font-size: 0.88rem;
   color: var(--title-muted);
+}
+
+/* ==========================================================================
+   Project Banner Zoom Lightbox Modal
+   ========================================================================== */
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 10, 24, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: zoom-out;
+  animation: lightboxFadeIn 0.22s ease both;
+}
+
+.lightbox-stage {
+  position: relative;
+  z-index: 1;
+  max-width: min(94vw, 1140px);
+  max-height: 88svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lightboxPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  max-height: 86svh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-deep);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68);
+  cursor: zoom-out;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(6, 31, 71, 0.9);
+  border: 1px solid rgba(232, 240, 253, 0.42);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.06);
+  background: var(--surface-raised);
+  border-color: var(--text);
+}
+
+.lightbox-close:focus-visible {
+  outline: 2px solid var(--accent-ice);
+  outline-offset: 3px;
+}
+
+@keyframes lightboxFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightboxPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* ==========================================================================

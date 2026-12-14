@@ -274,4 +274,65 @@
       container.appendChild(iframe);
     });
   });
+
+  /* 7. Project Banner Zoom Lightbox */
+  const lightbox = document.getElementById("bannerLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxClose = document.getElementById("lightboxClose");
+  let lastZoomTrigger = null;
+
+  function openBannerLightbox(src, alt, triggerEl) {
+    if (!lightbox || !lightboxImg || !src) return;
+    lastZoomTrigger = triggerEl || document.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || "Project banner preview";
+    lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
+    if (lightboxClose) {
+      lightboxClose.focus({ preventScroll: true });
+    }
+  }
+
+  function closeBannerLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    if (lightboxImg) {
+      lightboxImg.src = "";
+      lightboxImg.alt = "";
+    }
+    if (lastZoomTrigger && typeof lastZoomTrigger.focus === "function") {
+      lastZoomTrigger.focus({ preventScroll: true });
+    }
+    lastZoomTrigger = null;
+  }
+
+  document.querySelectorAll(".proj-preview-zoom").forEach(function (trigger) {
+    trigger.addEventListener("click", function () {
+      const img = trigger.querySelector("img");
+      const src = trigger.dataset.zoomSrc || (img ? img.getAttribute("src") : "");
+      const alt = trigger.dataset.zoomAlt || (img ? img.getAttribute("alt") : "");
+      openBannerLightbox(src, alt, trigger);
+    });
+  });
+
+  if (lightbox) {
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeBannerLightbox);
+    }
+    lightbox.addEventListener("click", function (e) {
+      if (
+        e.target.hasAttribute("data-lightbox-close") ||
+        e.target === lightboxImg ||
+        e.target === lightbox
+      ) {
+        closeBannerLightbox();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !lightbox.hidden) {
+        closeBannerLightbox();
+      }
+    });
+  }
 })();
