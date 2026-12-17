@@ -54,6 +54,18 @@
         navToggle.textContent = "Menu";
       });
     });
+
+    document.addEventListener("click", function (e) {
+      if (
+        navLinksContainer.classList.contains("open") &&
+        !navLinksContainer.contains(e.target) &&
+        !navToggle.contains(e.target)
+      ) {
+        navLinksContainer.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.textContent = "Menu";
+      }
+    });
   }
 
   /* 2. Active Section Highlighting in Navbar */

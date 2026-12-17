@@ -1828,30 +1828,85 @@ body.lightbox-open {
 
   .section {
     padding: 80px 20px;
+    scroll-margin-top: 50px;
+  }
+
+  .nav-inner {
+    height: 48px;
   }
 
   .nav-toggle {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+      "SF Pro Display", var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--text);
+    border-color: var(--border-strong);
   }
 
   .nav-links {
     position: absolute;
-    top: 68px;
-    left: 20px;
+    top: 52px;
+    left: auto;
     right: 20px;
+    min-width: 148px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
-    padding: 20px 24px;
-    background: rgba(6, 31, 71, 0.96);
+    gap: 2px;
+    padding: 10px 16px;
+    background: rgba(6, 31, 71, 0.94);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    border-radius: var(--radius-md);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     display: none;
+  }
+
+  .nav-links a {
+    padding: 5px 2px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+      "SF Pro Display", var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible,
+  .nav-links a.active {
+    color: #ffffff;
   }
 
   .nav-links.open {
     display: flex;
+  }
+
+  .hero {
+    align-content: center;
+    padding-top: 66px;
+    padding-bottom: 36px;
+    gap: 22px;
+  }
+
+  .portrait-circle {
+    width: min(58vw, 236px);
+  }
+
+  .hero-role {
+    margin-bottom: 14px;
+  }
+
+  .hero-lead {
+    margin-bottom: 24px;
   }
 
   .stat-grid {
